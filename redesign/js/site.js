@@ -254,6 +254,7 @@ form.addEventListener('submit', async e => {
       date: $('date').value,
       time: form.elements.time.value,
       service: $('service').selectedOptions[0].textContent,
+      serviceId: $('service').value,
       notes: $('notes').value.trim(),
     });
     if (sent) {
