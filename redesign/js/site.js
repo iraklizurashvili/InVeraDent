@@ -1,4 +1,6 @@
 import { sendBooking } from './booking.js';
+import { fullDay } from './dates.js';
+import { refresh } from './picker.js';
 
 const $ = id => document.getElementById(id);
 const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
@@ -199,21 +201,17 @@ let auto = '';
 
 // Carries a choice into the form, but never over the visitor's own words.
 function fill(service, note) {
-  $('service').value = service;
+  if ($('service').value !== service) { $('service').value = service; refresh(); }
   if (!$('notes').value.trim() || $('notes').value === auto) $('notes').value = auto = note;
 }
 
-const today = new Date();
-$('date').min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-
 const CHECKS = {
+  day: v => !!v || 'აირჩიეთ დღე',
+  time: v => !!v || !$('day').value || 'აირჩიეთ დრო',
   name: v => v.trim().length >= 2 || 'ჩაწერეთ სახელი და გვარი',
   phone: v => /^(995)?\d{9}$/.test(v.replace(/\D/g, '')) || 'ნომერი 9 ციფრისგან უნდა შედგებოდეს',
-  date: v => !v ? 'აირჩიეთ დღე'
-    : v < $('date').min ? 'ეს დღე უკვე გავიდა, აირჩიეთ სხვა'
-    : new Date(`${v}T12:00`).getDay() !== 0 || 'კვირას ვისვენებთ, აირჩიეთ სხვა დღე',
   email: v => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'შეამოწმეთ ელფოსტის მისამართი',
-  consent: (_, el) => el.checked || 'გაგზავნისთვის თქვენი თანხმობა გვჭირდება',
+  consent: (_, el) => el.checked || 'ჩასაწერად თქვენი თანხმობა გვჭირდება',
 };
 
 function check(id) {
@@ -241,33 +239,44 @@ function say(text, bad = false) {
 form.addEventListener('submit', async e => {
   e.preventDefault();
   const wrong = Object.keys(CHECKS).filter(id => !check(id));
-  if (wrong.length) { $(wrong[0]).focus(); return; }
+  if (wrong.length) {
+    const el = $(wrong[0]);
+    (el.type === 'hidden' ? el.parentElement.querySelector('input:enabled:not([type=hidden])') : el)?.focus();
+    return;
+  }
 
   const send = form.querySelector('[type=submit]');
   send.disabled = true;
-  send.textContent = 'იგზავნება…';
+  send.textContent = 'ვწერთ…';
+  const day = $('day').value, time = $('time').value;
   try {
-    const sent = await sendBooking({
+    await sendBooking({
+      service: $('service').value,
+      serviceName: $('service').selectedOptions[0].textContent,
+      day,
+      time,
       name: $('name').value.trim(),
       phone: $('phone').value.trim(),
       email: $('email').value.trim(),
-      date: $('date').value,
-      time: form.elements.time.value,
-      service: $('service').selectedOptions[0].textContent,
-      serviceId: $('service').value,
       notes: $('notes').value.trim(),
+      consent: $('consent').checked,
+      website: $('website').value,
     });
-    if (sent) {
-      form.reset();
-      auto = '';
-      say('მივიღეთ. ერთ სამუშაო დღეში დაგირეკავთ და დროს დავაზუსტებთ.');
+    form.reset();
+    $('day').value = $('time').value = auto = '';
+    say(`ჩაწერილი ხართ: ${fullDay(day)}, ${time}. თუ მოსვლას ვერ შეძლებთ, დარეკეთ: 599\u00a093\u00a026\u00a016.`);
+    refresh();
+  } catch (err) {
+    if (err.code === 'taken') {
+      say('ეს დრო ახლახან დაიკავეს. აირჩიეთ სხვა.', true);
+      refresh();
+    } else if (err.code === 'too_many') {
+      say('საიტიდან მეტ ვიზიტს ვერ ჩაწერთ. დარეკეთ: 599\u00a093\u00a026\u00a016.', true);
     } else {
-      say('ეს საცდელი ვერსიაა, ამიტომ არაფერი გაგზავნილა. ჩასაწერად დარეკეთ: 599 93 26 16.');
+      say('ვერ ჩაიწერეთ. სცადეთ თავიდან ან დარეკეთ: 599\u00a093\u00a026\u00a016.', true);
     }
-  } catch {
-    say('ვერ გაიგზავნა. სცადეთ თავიდან ან დარეკეთ: 599 93 26 16.', true);
   } finally {
     send.disabled = false;
-    send.textContent = 'ჩაწერის გაგზავნა';
+    send.textContent = 'ჩაწერა';
   }
 });

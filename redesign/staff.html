@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ვიზიტები, In Vera Dent</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3f1020">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/staff.css">
+</head>
+<body class="staff">
+<main id="login" hidden>
+  <form id="login-form">
+    <h1 class="all">კლინიკის ვიზიტები</h1>
+    <div class="f all"><label for="password">პაროლი</label><input id="password" type="password" autocomplete="current-password" required></div>
+    <p class="msg bad all" id="login-msg" role="alert" hidden></p>
+    <button class="btn all" type="submit">შესვლა</button>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="bar">
+    <h1>ვიზიტები</h1>
+    <button type="button" id="open-off">დასვენება</button>
+    <button type="button" id="open-settings">პარამეტრები</button>
+    <button type="button" id="logout">გასვლა</button>
+  </header>
+
+  <main>
+    <p class="notice" id="unchecked" hidden>ვიზიტების ხანგრძლივობა ჯერ საორიენტაციოა. <button type="button" class="link" id="check-lengths">შეამოწმეთ და შეინახეთ</button></p>
+    <p class="notice bad" id="offline" role="alert" hidden>კავშირი ვერ მოხერხდა. სია შეიძლება მოძველებული იყოს.</p>
+    <div class="week-nav">
+      <button type="button" id="prev" aria-label="წინა კვირა"></button>
+      <h2 id="week-title" aria-live="polite"></h2>
+      <button type="button" id="next" aria-label="შემდეგი კვირა"></button>
+      <button type="button" class="link" id="today">დღეს</button>
+      <button type="button" class="btn" id="open-new">ვიზიტის დამატება</button>
+    </div>
+    <div class="week" id="week"></div>
+  </main>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-t"></dialog>
+<script type="module" src="js/staff.js"></script>
+</body>
+</html>
