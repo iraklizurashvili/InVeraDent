@@ -125,11 +125,25 @@ textarea{resize:vertical}
 ::placeholder{color:#8d6a70}
 [aria-invalid=true]{border-color:#b3122f!important;border-width:2px!important}
 .err{margin-top:6px;color:#a50f2a;font-size:15px;line-height:1.35}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.two label{position:relative;display:grid;place-items:center;min-height:52px;border:1.5px solid #b98f92;border-radius:12px;cursor:pointer;font-size:16px;white-space:nowrap}
-.two input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.two label:has(:checked){background:#e4ecfb;border-color:var(--chair);font-weight:600}
-.two label:has(:focus-visible){outline:3px solid var(--chair);outline-offset:3px}
+.link{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.months{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center}
+.months button{height:44px;border:0;border-radius:99px;background:none;cursor:pointer}
+.months button::before{content:"";display:inline-block;width:10px;height:10px;border:solid var(--chair);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+.months #earlier::before{transform:rotate(135deg)}
+.months button:hover{background:var(--blush)}.months button:disabled{opacity:.25;background:none;cursor:default}
+.days,.times{display:grid;gap:6px}
+.days{grid-template-columns:repeat(6,minmax(0,1fr))}
+.times{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.wd{text-align:center;font-size:14px;color:var(--soft)}
+.days label,.times label{position:relative;display:grid;place-items:center;min-height:48px;border-radius:12px;background:#e4ecfb;color:var(--chair-deep);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.days label:hover,.times label:hover{background:#cfdcf7}
+.days input,.times input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.days label:has(:disabled){background:none;color:#8d6a70;font-weight:400;cursor:default}
+.days label:has(:checked),.times label:has(:checked){background:var(--chair);color:#fff}
+.days label:has(:focus-visible),.times label:has(:focus-visible){outline:3px solid var(--chair);outline-offset:3px}
+legend{padding:0}
+.hint{margin-top:10px;font-size:15px;color:var(--soft)}
+.trap{position:absolute;left:-999px}
 .ok{display:flex;gap:12px;align-items:center;min-height:44px;line-height:1.4;font-size:16px;flex-wrap:wrap;cursor:pointer}
 .ok span{flex:1}.ok .err{width:100%;margin:0}
 .msg{padding:14px 18px;border-radius:12px;background:#e4ecfb}

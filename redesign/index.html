@@ -144,7 +144,7 @@
     <div class="wrap">
       <div class="reach">
         <h2 id="contact-t">ჩაეწერეთ ვიზიტზე</h2>
-        <p>ყველაზე სწრაფად ტელეფონით ჩაგწერთ.</p>
+        <p>აირჩიეთ თავისუფალი დრო ან დაგვირეკეთ.</p>
         <a class="big" href="tel:+995599932616">599 93 26 16</a>
         <address>
           <p>თბილისი, ვ. ბარნოვის ქ. 24<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=V.+Barnov+St.+24%2C+Tbilisi">გზის ჩვენება რუკაზე</a></p>
@@ -153,12 +153,6 @@
         </address>
       </div>
       <form id="book" novalidate>
-        <div class="f"><label for="name">სახელი და გვარი</label><input id="name" name="name" autocomplete="name" required minlength="2"></div>
-        <div class="f"><label for="phone">ტელეფონი</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="5XX XX XX XX" required></div>
-        <div class="f"><label for="date">სასურველი დღე</label><input id="date" name="date" type="date" required></div>
-        <fieldset class="f"><legend>სასურველი დრო</legend>
-          <div class="two"><label><input type="radio" name="time" id="t1" value="morning" checked><span>10:00–14:00</span></label><label><input type="radio" name="time" id="t2" value="afternoon"><span>14:00–18:00</span></label></div>
-        </fieldset>
         <div class="f all"><label for="service">რისთვის მოდიხართ</label>
           <select id="service" name="service"><option value="consultation">უფასო კონსულტაცია</option>
             <optgroup label="თერაპია"><option value="caries">კარიესი</option><option value="treatment">მკურნალობა</option><option value="cleaning">კბილების სამეტაპიანი წმენდა</option><option value="whitening">კბილების გათეთრება ზუმის აპარატით</option><option value="fissure">ფისურების ჰერმეტიზაცია</option></optgroup>
@@ -167,11 +161,29 @@
             <optgroup label="ორთოდონტია"><option value="braces_metal">მეტალის ბრეკეტი (ორი ყბა)</option><option value="braces_cer">კერამიკის ბრეკეტი</option><option value="braces_fix">ბრეკეტის კორექცია</option><option value="braces_lost">დაკარგული ბრეკეტის აღდგენა (1 ცალი)</option></optgroup>
             <optgroup label="იმპლანტოლოგია"><option value="implant_sgs">იმპლანტი SGS</option><option value="implant_mis">იმპლანტი MIS</option></optgroup>
           </select></div>
+        <fieldset class="f all"><legend>დღე</legend>
+          <input type="hidden" id="day" name="day">
+          <p id="slots-wait" role="status">ვტვირთავთ თავისუფალ დროს…</p>
+          <p id="slots-fail" role="alert" hidden>თავისუფალი დრო ვერ ჩაიტვირთა. დარეკეთ: <a href="tel:+995599932616">599 93 26 16</a> ან <button type="button" class="link" id="slots-retry">სცადეთ თავიდან</button>.</p>
+          <p id="slots-none" hidden>უახლოეს კვირებში თავისუფალი დრო არ არის. დარეკეთ: <a href="tel:+995599932616">599 93 26 16</a>.</p>
+          <div id="calendar" hidden>
+            <div class="months"><button type="button" id="earlier" aria-label="წინა ორი კვირა"></button><b id="month" aria-live="polite"></b><button type="button" id="later" aria-label="შემდეგი ორი კვირა"></button></div>
+            <div class="days" id="days"></div>
+            <p class="hint" id="visit-length"></p>
+          </div>
+        </fieldset>
+        <fieldset class="f all" id="time-f" hidden><legend id="time-t">დრო</legend>
+          <input type="hidden" id="time" name="time">
+          <div class="times" id="times"></div>
+        </fieldset>
+        <div class="f"><label for="name">სახელი და გვარი</label><input id="name" name="name" autocomplete="name" required minlength="2"></div>
+        <div class="f"><label for="phone">ტელეფონი</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="5XX XX XX XX" required></div>
         <div class="f all"><label for="notes">დამატებით <small>(არასავალდებულო)</small></label><textarea id="notes" name="notes" rows="3" maxlength="500"></textarea></div>
         <div class="f all"><label for="email">ელფოსტა <small>(არასავალდებულო, დადასტურებას მოგწერთ)</small></label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="trap" aria-hidden="true"><label for="website">არ შეავსოთ</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
         <label class="ok all"><input type="checkbox" id="consent" name="consent" required><span>ვეთანხმები პერსონალური მონაცემების დამუშავებას</span></label>
         <p class="msg all" id="msg" role="status" hidden></p>
-        <button class="btn all" type="submit">ჩაწერის გაგზავნა</button>
+        <button class="btn all" type="submit">ჩაწერა</button>
       </form>
     </div>
   </section>
