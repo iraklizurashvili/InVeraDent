@@ -96,6 +96,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--chair);width:22px;heig
 .wait{grid-column:1;align-self:end}
 .clinic img{border-radius:6px}
 .room img{border-radius:6px 6px 180px 6px}
+.pair img{aspect-ratio:3/2;object-fit:cover}
 figcaption{margin-top:8px;font-size:15px;color:var(--soft)}
 .todo{grid-column:1/-1;padding:26px;border:2px dashed var(--gum-deep);border-radius:14px;text-align:center}
 
